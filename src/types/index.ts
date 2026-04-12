@@ -13,7 +13,7 @@ export interface Workflow {
 
 export interface WorkflowStage {
   name: StageName;
-  status: 'pending' | 'running' | 'completed' | 'modified';
+  status: 'pending' | 'running' | 'completed' | 'modified' | 'failed';
   output: string;
   conversation: ChatMessage[];
   modified_by_user: boolean;

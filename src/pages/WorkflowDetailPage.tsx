@@ -2,10 +2,10 @@
 
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { useWorkflowStore } from '../../stores/workflowStore';
-import { getWorkflows, getWorkflowDetail } from '../../services/api';
-import { StageTimeline } from '../../components/workflow/StageTimeline';
-import { StageWorkspace } from '../../components/workflow/StageWorkspace';
+import { useWorkflowStore } from '../stores/workflowStore';
+import { getWorkflows, getWorkflowDetail } from '../services/api';
+import { StageTimeline } from '../components/workflow/StageTimeline';
+import { StageWorkspace } from '../components/workflow/StageWorkspace';
 
 export const WorkflowDetailPage: React.FC = () => {
   const { workflowId } = useParams<{ workflowId: string }>();

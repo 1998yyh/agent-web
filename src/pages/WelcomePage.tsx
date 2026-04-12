@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useWorkflowStore } from '../../stores/workflowStore';
-import { createWorkflow } from '../../services/api';
+import { useWorkflowStore } from '../stores/workflowStore';
+import { createWorkflow } from '../services/api';
 
 const TEMPLATES = [
   '📝 待办事项应用',
