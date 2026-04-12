@@ -6,7 +6,11 @@
       "Bash(git commit -m \"first commit\")",
       "Bash(git branch -M main)",
       "Bash(git remote add origin https://github.com/1998yyh/agent-web.git)",
-      "Bash(git push -u origin main)"
+      "Bash(git push -u origin main)",
+      "Skill(update-config)",
+      "Bash(ls:*)",
+      "Bash(bash:*)",
+      "Bash(npm run:*)"
     ]
   }
 }

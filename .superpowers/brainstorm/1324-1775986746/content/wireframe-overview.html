@@ -1,0 +1,280 @@
+<h2>DevAgent Web 线框图方案</h2>
+<p class="subtitle">时间线式详情 + 可折叠侧边栏管理多工作流</p>
+
+<div class="section">
+  <h3>整体布局结构</h3>
+  <p>左侧可折叠侧边栏（工作流列表） + 右侧主区域（时间线进度 + 当前阶段对话区）</p>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">页面结构 - 折叠侧边栏状态</div>
+  <div class="mockup-body" style="background: #f8f9fa; padding: 0;">
+    <!-- 顶部导航 -->
+    <div style="background: #1a1a2e; color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; font-size: 13px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 24px; height: 24px; background: #7c3aed; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">≡</div>
+        <span style="font-weight: 600;">DevAgent</span>
+        <span style="color: #999;">|</span>
+        <span style="color: #ccc;">Python 计算器项目</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="background: #22c55e; color: white; padding: 2px 10px; border-radius: 12px; font-size: 11px;">进行中</span>
+        <span style="color: #999;">wf_abc12345</span>
+      </div>
+    </div>
+
+    <!-- 主体区域 -->
+    <div style="display: flex; height: 480px;">
+      <!-- 时间线侧边 -->
+      <div style="width: 220px; background: #fff; border-right: 1px solid #e5e7eb; padding: 24px 16px; flex-shrink: 0;">
+        <div style="font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">阶段进度</div>
+
+        <!-- 时间线节点 -->
+        <div style="position: relative; padding-left: 24px;">
+          <!-- 连接线 -->
+          <div style="position: absolute; left: 11px; top: 16px; bottom: 16px; width: 2px; background: #e5e7eb;"></div>
+          <div style="position: absolute; left: 11px; top: 16px; width: 2px; height: 40%; background: #7c3aed;"></div>
+
+          <!-- 需求分析 - 已完成 -->
+          <div style="position: relative; padding-bottom: 24px;">
+            <div style="position: absolute; left: -24px; top: 2px; width: 20px; height: 20px; background: #7c3aed; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <span style="color: white; font-size: 10px;">✓</span>
+            </div>
+            <div style="font-size: 13px; font-weight: 600; color: #1f2937;">需求分析</div>
+            <div style="font-size: 11px; color: #9ca3af;">RequirementsAgent</div>
+          </div>
+
+          <!-- 技术方案 - 已完成 -->
+          <div style="position: relative; padding-bottom: 24px;">
+            <div style="position: absolute; left: -24px; top: 2px; width: 20px; height: 20px; background: #7c3aed; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <span style="color: white; font-size: 10px;">✓</span>
+            </div>
+            <div style="font-size: 13px; font-weight: 600; color: #1f2937;">技术方案</div>
+            <div style="font-size: 11px; color: #9ca3af;">DesignAgent</div>
+          </div>
+
+          <!-- AI 编码 - 进行中 -->
+          <div style="position: relative; padding-bottom: 24px; background: #f5f3ff; margin: 0 -8px; padding: 8px 8px 24px 8px; border-radius: 8px;">
+            <div style="position: absolute; left: -16px; top: 10px; width: 20px; height: 20px; background: #7c3aed; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(124,58,237,0.2);">
+              <div style="width: 6px; height: 6px; background: white; border-radius: 50%;"></div>
+            </div>
+            <div style="font-size: 13px; font-weight: 700; color: #7c3aed;">AI 编码</div>
+            <div style="font-size: 11px; color: #7c3aed;">CodingAgent</div>
+          </div>
+
+          <!-- 测试生成 - 等待 -->
+          <div style="position: relative; padding-bottom: 24px;">
+            <div style="position: absolute; left: -24px; top: 2px; width: 20px; height: 20px; background: #fff; border: 2px solid #d1d5db; border-radius: 50%;"></div>
+            <div style="font-size: 13px; font-weight: 500; color: #d1d5db;">测试生成</div>
+            <div style="font-size: 11px; color: #d1d5db;">TestingAgent</div>
+          </div>
+
+          <!-- 交付审查 - 等待 -->
+          <div style="position: relative;">
+            <div style="position: absolute; left: -24px; top: 2px; width: 20px; height: 20px; background: #fff; border: 2px solid #d1d5db; border-radius: 50%;"></div>
+            <div style="font-size: 13px; font-weight: 500; color: #d1d5db;">交付审查</div>
+            <div style="font-size: 11px; color: #d1d5db;">DeliveryAgent</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主内容区 -->
+      <div style="flex: 1; display: flex; flex-direction: column;">
+        <!-- 当前阶段头部 -->
+        <div style="padding: 20px 24px; border-bottom: 1px solid #e5e7eb; background: #fff;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="background: #7c3aed; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">阶段 3/5</span>
+                <h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #1f2937;">AI 编码</h2>
+              </div>
+              <p style="margin: 4px 0 0; font-size: 13px; color: #6b7280;">CodingAgent 正在根据设计文档实现代码...</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <div style="background: #f3f4f6; padding: 6px 12px; border-radius: 6px; font-size: 12px; color: #6b7280;">上一阶段</div>
+              <div style="background: #e5e7eb; padding: 6px 12px; border-radius: 6px; font-size: 12px; color: #9ca3af;">下一阶段</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 对话 + 产出物区域 -->
+        <div style="flex: 1; overflow-y: auto; padding: 20px 24px;">
+          <!-- 产出物面板 -->
+          <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 14px; font-weight: 600; color: #374151;">产出物</span>
+                <span style="background: #fef3c7; color: #92400e; padding: 1px 8px; border-radius: 4px; font-size: 10px;">生成中</span>
+              </div>
+              <div style="font-size: 12px; color: #9ca3af;">编辑 / 复制</div>
+            </div>
+            <!-- 模拟代码内容 -->
+            <div style="background: #1e1e2e; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; line-height: 1.6;">
+              <div style="color: #6b7280;"># calculator.py</div>
+              <div style="color: #c084fc;">def</span> <span style="color: #67e8f9;">add</span><span style="color: #e5e7eb;">(a, b):</span></div>
+              <div style="color: #e5e7eb;">    <span style="color: #c084fc;">return</span> a + b</div>
+              <div style="color: #e5e7eb;"> </div>
+              <div style="color: #c084fc;">def</span> <span style="color: #67e8f9;">subtract</span><span style="color: #e5e7eb;">(a, b):</span></div>
+              <div style="color: #e5e7eb;">    <span style="color: #c084fc;">return</span> a - b</div>
+              <div style="color: #e5e7eb;"> </div>
+              <div style="color: #6b7280;">▊</div>
+            </div>
+          </div>
+
+          <!-- 对话消息 -->
+          <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+            <div style="width: 28px; height: 28px; background: #7c3aed; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="color: white; font-size: 11px;">AI</span>
+            </div>
+            <div style="background: #f3f4f6; padding: 10px 14px; border-radius: 12px; border-top-left-radius: 4px; max-width: 80%;">
+              <p style="margin: 0; font-size: 13px; color: #374151;">我已完成需求分析和技术方案设计。现在开始编码实现。</p>
+              <p style="margin: 6px 0 0; font-size: 13px; color: #374151;">正在生成 <code style="background: #e5e7eb; padding: 1px 4px; border-radius: 3px; font-size: 12px;">calculator.py</code> 和 <code style="background: #e5e7eb; padding: 1px 4px; border-radius: 3px; font-size: 12px;">main.py</code>...</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-direction: row-reverse;">
+            <div style="width: 28px; height: 28px; background: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="color: white; font-size: 11px;">你</span>
+            </div>
+            <div style="background: #7c3aed; padding: 10px 14px; border-radius: 12px; border-top-right-radius: 4px; max-width: 80%;">
+              <p style="margin: 0; font-size: 13px; color: white;">请加上乘法和除法功能</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+            <div style="width: 28px; height: 28px; background: #7c3aed; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="color: white; font-size: 11px;">AI</span>
+            </div>
+            <div style="background: #f3f4f6; padding: 10px 14px; border-radius: 12px; border-top-left-radius: 4px; max-width: 80%;">
+              <p style="margin: 0; font-size: 13px; color: #374151;">好的，我已在代码中添加乘法和除法功能。请查看更新后的产出物。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部输入区 -->
+        <div style="padding: 16px 24px; border-top: 1px solid #e5e7eb; background: #fff;">
+          <div style="display: flex; gap: 8px; align-items: center; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px 12px;">
+            <input style="flex: 1; border: none; outline: none; background: transparent; font-size: 13px; color: #374151;" placeholder="与 CodingAgent 对话，请求修改或提问..." />
+            <div style="background: #7c3aed; color: white; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px;">↑</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="height: 24px;"></div>
+
+<h3>展开侧边栏 - 工作流列表</h3>
+<p class="subtitle">点击顶部 ≡ 按钮展开侧边栏，查看和切换工作流</p>
+
+<div class="mockup">
+  <div class="mockup-header">展开侧边栏 - 多工作流管理</div>
+  <div class="mockup-body" style="background: #f8f9fa; padding: 0;">
+    <!-- 顶部导航 -->
+    <div style="background: #1a1a2e; color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; font-size: 13px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 24px; height: 24px; background: #7c3aed; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">≡</div>
+        <span style="font-weight: 600;">DevAgent</span>
+      </div>
+    </div>
+
+    <div style="display: flex; height: 480px;">
+      <!-- 工作流列表侧边栏 -->
+      <div style="width: 280px; background: #fff; border-right: 1px solid #e5e7eb; display: flex; flex-direction: column;">
+        <div style="padding: 16px; border-bottom: 1px solid #e5e7eb;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <span style="font-size: 14px; font-weight: 600; color: #1f2937;">工作流</span>
+            <div style="background: #7c3aed; color: white; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer;">+</div>
+          </div>
+          <input style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 12px; background: #f9fafb;" placeholder="搜索工作流..." />
+        </div>
+
+        <!-- 工作流列表 -->
+        <div style="flex: 1; overflow-y: auto; padding: 8px;">
+          <!-- 选中项 -->
+          <div style="background: #f5f3ff; border: 1px solid #7c3aed; border-radius: 10px; padding: 12px; margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-size: 13px; font-weight: 600; color: #1f2937;">Python 计算器项目</span>
+              <span style="background: #22c55e; color: white; padding: 1px 6px; border-radius: 8px; font-size: 9px;">进行中</span>
+            </div>
+            <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">编码阶段 · 3/5</div>
+            <div style="background: #e5e7eb; height: 3px; border-radius: 2px; overflow: hidden;">
+              <div style="background: #7c3aed; height: 100%; width: 60%; border-radius: 2px;"></div>
+            </div>
+          </div>
+
+          <!-- 其他工作流 -->
+          <div style="padding: 12px; margin-bottom: 6px; border-radius: 10px; border: 1px solid transparent; cursor: pointer;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-size: 13px; font-weight: 500; color: #1f2937;">待办事项应用</span>
+              <span style="background: #3b82f6; color: white; padding: 1px 6px; border-radius: 8px; font-size: 9px;">需求分析</span>
+            </div>
+            <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">需求阶段 · 1/5</div>
+            <div style="background: #e5e7eb; height: 3px; border-radius: 2px; overflow: hidden;">
+              <div style="background: #3b82f6; height: 100%; width: 20%; border-radius: 2px;"></div>
+            </div>
+          </div>
+
+          <div style="padding: 12px; margin-bottom: 6px; border-radius: 10px; border: 1px solid transparent;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-size: 13px; font-weight: 500; color: #1f2937;">博客系统</span>
+              <span style="background: #9ca3af; color: white; padding: 1px 6px; border-radius: 8px; font-size: 9px;">已完成</span>
+            </div>
+            <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">交付完成 · 5/5</div>
+            <div style="background: #e5e7eb; height: 3px; border-radius: 2px; overflow: hidden;">
+              <div style="background: #9ca3af; height: 100%; width: 100%; border-radius: 2px;"></div>
+            </div>
+          </div>
+
+          <div style="padding: 12px; border-radius: 10px; border: 1px solid transparent;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-size: 13px; font-weight: 500; color: #1f2937;">天气查询 API</span>
+              <span style="background: #ef4444; color: white; padding: 1px 6px; border-radius: 8px; font-size: 9px;">失败</span>
+            </div>
+            <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">编码阶段 · 2/5</div>
+            <div style="background: #e5e7eb; height: 3px; border-radius: 2px; overflow: hidden;">
+              <div style="background: #ef4444; height: 100%; width: 40%; border-radius: 2px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧保持相同的主内容区 -->
+      <div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #f9fafb; color: #9ca3af; font-size: 14px;">
+        ← 选择左侧工作流查看详情（布局同上）
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="height: 24px;"></div>
+
+<h3>首页 - 新建工作流入口</h3>
+<p class="subtitle">当没有任何工作流时，展示欢迎页 + 快速创建入口</p>
+
+<div class="mockup">
+  <div class="mockup-header">首页 / 空状态</div>
+  <div class="mockup-body" style="background: #f8f9fa; padding: 40px; text-align: center;">
+    <div style="max-width: 600px; margin: 0 auto;">
+      <div style="width: 64px; height: 64px; background: #7c3aed; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; color: white;">⚡</div>
+      <h2 style="font-size: 24px; font-weight: 700; color: #1f2937; margin: 0 0 8px;">欢迎使用 DevAgent</h2>
+      <p style="color: #6b7280; font-size: 14px; margin: 0 0 32px;">描述你的项目需求，AI Agent 团队将协作完成从需求分析到交付的全流程</p>
+
+      <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 24px; text-align: left;">
+        <div style="font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 12px;">创建新项目</div>
+        <textarea style="width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; font-size: 13px; resize: none; height: 80px; background: #f9fafb;" placeholder="描述你想要创建的项目，例如：创建一个 Python 计算器项目..."></textarea>
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+          <div style="flex: 1;"></div>
+          <div style="background: #7c3aed; color: white; padding: 8px 20px; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer;">开始工作流</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center;">
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 16px; font-size: 12px; color: #6b7280; cursor: pointer;">📝 待办事项应用</div>
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 16px; font-size: 12px; color: #6b7280; cursor: pointer;">🌐 RESTful API</div>
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 16px; font-size: 12px; color: #6b7280; cursor: pointer;">🤖 CLI 工具</div>
+      </div>
+    </div>
+  </div>
+</div>
