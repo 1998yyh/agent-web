@@ -1,7 +1,6 @@
 // 聊天输入框组件
 
-import React, { useState } from 'react';
-import { Button } from './Button';
+import React, { useState, useRef } from 'react';
 
 interface ChatInputProps {
   onSend: (message: string) => void;
@@ -15,28 +14,43 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   loading = false,
 }) => {
   const [input, setInput] = useState('');
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = () => {
     if (input.trim() && !loading) {
       onSend(input.trim());
       setInput('');
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSubmit();
+    }
+  };
+
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
-      <input
-        type="text"
+    <div className="flex items-end gap-2 bg-gray-50 border border-gray-200 rounded-xl p-2">
+      <textarea
+        ref={textareaRef}
         value={input}
         onChange={(e) => setInput(e.target.value)}
+        onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        className="flex-1 min-w-0 px-4 py-2 text-sm text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+        rows={1}
+        className="flex-1 resize-none bg-transparent text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none px-2 py-1.5 max-h-32"
         disabled={loading}
       />
-      <Button type="submit" loading={loading}>
-        发送
-      </Button>
-    </form>
+      <button
+        onClick={handleSubmit}
+        disabled={loading || !input.trim()}
+        className="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center hover:bg-purple-700 disabled:opacity-40 disabled:hover:bg-purple-600 transition-colors flex-shrink-0"
+      >
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
+    </div>
   );
 };
