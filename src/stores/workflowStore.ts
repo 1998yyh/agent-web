@@ -12,6 +12,12 @@ interface WorkflowState {
   loading: boolean;
   // 错误信息
   error: string | null;
+  // 当前活跃阶段
+  currentStageId: StageName | null;
+  // 侧边栏抽屉状态
+  drawerOpen: boolean;
+  // 搜索关键词
+  searchQuery: string;
 
   // Actions
   setWorkflows: (workflows: Workflow[]) => void;
@@ -24,6 +30,11 @@ interface WorkflowState {
   addChatMessage: (stageName: StageName, message: ChatMessage) => void;
   setStageStatus: (stageName: StageName, status: 'pending' | 'running' | 'completed' | 'modified') => void;
 
+  setCurrentStageId: (stageId: StageName) => void;
+  setDrawerOpen: (open: boolean) => void;
+  toggleDrawer: () => void;
+  setSearchQuery: (query: string) => void;
+
   // 清除
   clearError: () => void;
   clearCurrentWorkflow: () => void;
@@ -34,10 +45,21 @@ export const useWorkflowStore = create<WorkflowState>((set) => ({
   currentWorkflow: null,
   loading: false,
   error: null,
+  currentStageId: null,
+  drawerOpen: false,
+  searchQuery: '',
 
   setWorkflows: (workflows) => set({ workflows }),
 
-  setCurrentWorkflow: (workflow) => set({ currentWorkflow: workflow }),
+  setCurrentWorkflow: (workflow) => set({
+    currentWorkflow: workflow,
+    currentStageId: workflow
+      ? (workflow.stages.find(s => s.status === 'running')?.name ??
+         workflow.stages.find(s => s.status === 'pending')?.name ??
+         workflow.stages[0]?.name ??
+         null)
+      : null,
+  }),
 
   addWorkflow: (workflow) => set((state) => ({
     workflows: [workflow, ...state.workflows]
@@ -115,6 +137,11 @@ export const useWorkflowStore = create<WorkflowState>((set) => ({
       },
     };
   }),
+
+  setCurrentStageId: (stageId) => set({ currentStageId: stageId }),
+  setDrawerOpen: (open) => set({ drawerOpen: open }),
+  toggleDrawer: () => set((state) => ({ drawerOpen: !state.drawerOpen })),
+  setSearchQuery: (query) => set({ searchQuery: query }),
 
   clearError: () => set({ error: null }),
 
